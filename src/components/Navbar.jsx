@@ -1,0 +1,44 @@
+import { navigationItems } from '../data/icons.js'
+
+function Navbar() {
+  return (
+    <header className="flex min-h-[122px] items-center justify-center sticky top-0 z-50 w-full  ">
+      <nav
+        className="flex items-center gap-[6px] rounded-[22px] border border-[#00000012] bg-[#ffffffc9] p-[7px] max-[600px]:gap-[3px] max-[600px]:p-[5px]"
+        aria-label="Main navigation"
+      >
+        {navigationItems.map(({ href, label, Icon }, index) => (
+          <span className="contents" key={href}>
+            {index === 1 && (
+              <span
+                className="mx-1 h-5 w-px bg-[#00000052] max-[600px]:mx-0.5"
+                aria-hidden="true"
+              />
+            )}
+            <a
+              className="grid h-12 w-12 place-items-center rounded-[14px] text-[#000000] transition-colors duration-150 hover:bg-[#25221b08] hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none max-[600px]:h-11 max-[600px]:w-10"
+              href={href}
+              aria-label={label}
+              aria-current={index === 0 ? 'page' : undefined}
+              title={label}
+            >
+              <Icon size={19} strokeWidth={1.9} aria-hidden="true" />
+            </a>
+          </span>
+        ))}
+        <span
+          className="mx-1 h-5 w-px bg-[#25221b16] max-[600px]:mx-0.5"
+          aria-hidden="true"
+        />
+        <a
+          className="inline-flex min-h-12 items-center whitespace-nowrap rounded-[15px] bg-ink px-5 text-[13px]  text-white transition-[background-color,transform] ] hover:-translate-y-px hover:bg-[#383630] "
+          href="#contact"
+        >
+          Contact
+        </a>
+      </nav>
+    </header>
+  )
+}
+
+export default Navbar;
