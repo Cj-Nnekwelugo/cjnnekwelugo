@@ -1,5 +1,4 @@
-import portraitOne from '../assets/images/portifolio-Image1.jpeg'
-import portraitTwo from '../assets/images/portifolio-image2.jpeg'
+import portrait from '../assets/portifolio-profile-Image1.jpeg'
 
 function About() {
   return (
@@ -30,25 +29,15 @@ function About() {
       </div>
 
       <div
-        className="relative mx-auto mt-14 h-[300px] w-full max-w-[430px] max-[600px]:mt-10 max-[600px]:h-[260px]"
+        className="mx-auto mt-14 flex w-full max-w-[430px] justify-center max-[600px]:mt-10"
         role="group"
-        aria-label="Portrait photos"
+        aria-label="Portrait photo"
       >
-        <figure className="absolute left-[12%] top-2 w-[190px] rotate-[-10deg] bg-white p-[9px] pb-3 shadow-[0_12px_20px_#00000018] max-[600px]:left-0 max-[600px]:w-[150px]">
+        <figure className="w-[220px] rotate-[-2deg] bg-white p-[9px] pb-3 shadow-[0_12px_20px_#00000018] max-[600px]:w-[190px]">
           <img
-            className="h-[180px] w-full object-cover object-top max-[600px]:h-[155px]"
-            src={portraitOne}
-            alt="C.J. Nnekwelugo in a graphic T-shirt"
-          />
-          <figcaption className="mt-2 text-center text-[10px] tracking-tight text-[#55545c]">
-            @CJ
-          </figcaption>
-        </figure>
-        <figure className="absolute right-[12%] top-[52px] z-10 w-[190px] rotate-[10deg] bg-white p-[9px] pb-3 shadow-[0_12px_20px_#00000020] max-[600px]:right-0 max-[600px]:w-[150px] max-[600px]:top-10">
-          <img
-            className="h-[180px] w-full object-cover object-top max-[600px]:h-[155px]"
-            src={portraitTwo}
-            alt="Portrait of C.J. Nnekwelugo in a black shirt"
+            className="h-[210px] w-full object-cover object-top max-[600px]:h-[175px]"
+            src={portrait}
+            alt="Portrait of C.J. Nnekwelugo"
           />
           <figcaption className="mt-2 text-center text-[10px] tracking-tight text-[#55545c]">
             @CJ
