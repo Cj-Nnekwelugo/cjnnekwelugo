@@ -1,5 +1,5 @@
 
-import portrait from '../assets/images/portifolio-Image1.jpeg'
+import portrait from '../assets/portifolio-profile-Image1.jpeg'
 
 function Hero() {
   return (
