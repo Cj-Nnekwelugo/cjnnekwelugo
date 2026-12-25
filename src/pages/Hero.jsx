@@ -1,5 +1,5 @@
 
-import portrait from '../assets/images/portifolio-profile-Image.jpeg'
+import portrait from '../assets/images/portifolio-Image1.jpeg'
 
 function Hero() {
   return (
@@ -25,6 +25,21 @@ function Hero() {
           Currently progressing in full-stack development while building
           practical projects and exploring artificial intelligence.
         </p>
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            className="inline-flex min-h-12 items-center justify-center rounded-[14px] bg-[#25221b] px-6 text-[14px] font-medium text-white transition-colors hover:bg-[#25221b]/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none max-[600px]:px-5"
+            href="#projects"
+          >
+            View My Work
+          </a>
+          <a
+            className="inline-flex min-h-12 items-center justify-center rounded-[14px] border border-[#00000012] bg-transparent px-6 text-[14px] font-medium text-[#000000] transition-colors hover:bg-[#25221b08] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none max-[600px]:px-5"
+            href="/Chijioke_Emmanuel_Nnekwelugo_CV.pdf"
+            download="Chijioke_Emmanuel_Nnekwelugo_CV.pdf"
+          >
+            Download CV
+          </a>
+        </div>
       </div>
     </section>
   )
