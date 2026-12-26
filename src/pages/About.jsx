@@ -9,7 +9,7 @@ function About() {
     >
       <div className="max-w-[510px]">
         <h2
-          className="m-0 font-manrope text-[28px] font-semibold leading-tight tracking-[-0.05em] text-black"
+          className="m-0 font-manrope text-[28px] font-bold leading-tight tracking-[-0.05em] text-black"
           id="about-title"
         >
           About
