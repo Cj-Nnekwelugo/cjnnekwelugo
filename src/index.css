@@ -13,7 +13,14 @@
 html {
   background: var(--color-paper);
   color: var(--color-ink);
+  scroll-padding-top: 122px;
   scroll-behavior: smooth;
+}
+
+@media (max-width: 600px) {
+  html {
+    scroll-padding-top: 92px;
+  }
 }
 
 body {
@@ -43,29 +50,6 @@ body {
   right: 0;
 }
 
-header {
-  isolation: isolate;
-}
-
-header::before,
-header::after {
-  position: absolute;
-  top: 50%;
-  z-index: 0;
-  width: calc((100vw - 436px) / 2);
-  height: 1px;
-  background: #20201e1c;
-  content: "";
-}
-
-header::before {
-  left: calc(50% - 50vw);
-}
-
-header::after {
-  right: calc(50% - 50vw);
-}
-
 nav[aria-label="Main navigation"] {
   position: relative;
   z-index: 1;
@@ -76,6 +60,13 @@ nav[aria-label="Main navigation"] {
 .project-ticker {
   z-index: 1;
   background: var(--color-paper);
+}
+
+.contact-pattern {
+  background-color: #050505;
+  background-image: url("./assets/contact-pattern.png");
+  background-size: 294px 197px;
+  background-repeat: repeat;
 }
 
 article[class*="rounded-[24px]"] {
