@@ -1,8 +1,16 @@
+import { motion } from 'motion/react'
 import portrait from '../assets/portifolio-profile-Image1.jpeg'
+import {
+  interactiveTransition,
+  useSectionReveal,
+} from '../motion.js'
 
 function About() {
+  const reveal = useSectionReveal()
+
   return (
-    <section
+    <motion.section
+      {...reveal}
       className="mx-auto w-full max-w-[620px] px-5 py-16 text-left max-[600px]:px-1 max-[600px]:py-14"
       id="about"
       aria-labelledby="about-title"
@@ -33,7 +41,11 @@ function About() {
         role="group"
         aria-label="Portrait photo"
       >
-        <figure className="w-[220px] rotate-[-2deg] bg-white p-[9px] pb-3 shadow-[0_12px_20px_#00000018] max-[600px]:w-[190px]">
+        <motion.figure
+          className="w-[220px] rotate-[-2deg] bg-white p-[9px] pb-3 shadow-[0_12px_20px_#00000018] max-[600px]:w-[190px]"
+          whileHover={{ y: -3, rotate: -1, scale: 1.015 }}
+          transition={interactiveTransition}
+        >
           <img
             className="h-[210px] w-full object-cover object-top max-[600px]:h-[175px]"
             src={portrait}
@@ -42,9 +54,9 @@ function About() {
           <figcaption className="mt-2 text-center text-[10px] tracking-tight text-[#55545c]">
             @CJ
           </figcaption>
-        </figure>
+        </motion.figure>
       </div>
-    </section>
+    </motion.section>
   )
 }
 
