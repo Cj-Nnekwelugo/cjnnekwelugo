@@ -11,7 +11,7 @@ import Footer from './components/Footer.jsx'
 
 function App() {
   return (
-    <div className="mx-auto min-h-screen w-[calc(100%-64px)] max-w-[1040px] max-[600px]:w-[calc(100%-36px)]">
+    <div className="mx-auto min-h-screen w-[calc(100%-64px)] max-w-[620px] max-[600px]:w-[calc(100%-36px)]">
       <Navbar />
       <main>
         <Hero />
