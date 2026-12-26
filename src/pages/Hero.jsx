@@ -1,9 +1,19 @@
 
+import { motion } from 'motion/react'
 import portrait from '../assets/portifolio-profile-Image1.jpeg'
+import {
+  hoverFeedback,
+  interactiveTransition,
+  tapFeedback,
+  useSectionReveal,
+} from '../motion.js'
 
 function Hero() {
+  const reveal = useSectionReveal()
+
   return (
-    <section
+    <motion.section
+      {...reveal}
       className="mx-auto flex w-full max-w-[620px] flex-col items-start px-5 pb-10 pt-14 text-left max-[600px]:px-1 max-[600px]:pt-12"
       id="home"
       aria-labelledby="hero-title"
@@ -26,22 +36,28 @@ function Hero() {
           practical projects and exploring artificial intelligence.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <a
+          <motion.a
             className="inline-flex min-h-12 items-center justify-center rounded-[14px] bg-[#000000] px-6 text-[14px] font-medium text-white transition-colors hover:bg-[#25221b]/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none max-[600px]:px-5"
             href="#projects"
+            whileHover={hoverFeedback}
+            whileTap={tapFeedback}
+            transition={interactiveTransition}
           >
             View My Work
-          </a>
-          <a
+          </motion.a>
+          <motion.a
             className="inline-flex min-h-12 items-center justify-center rounded-[14px] border border-[#00000012] bg-transparent px-6 text-[14px] font-medium text-[#000000] transition-colors hover:bg-[#25221b08] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none max-[600px]:px-5"
             href="/Chijioke_Emmanuel_Nnekwelugo_CV.pdf"
             download="Chijioke_Emmanuel_Nnekwelugo_CV.pdf"
+            whileHover={hoverFeedback}
+            whileTap={tapFeedback}
+            transition={interactiveTransition}
           >
             Download CV
-          </a>
+          </motion.a>
         </div>
       </div>
-    </section>
+    </motion.section>
   )
 }
 
