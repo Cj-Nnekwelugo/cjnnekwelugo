@@ -4,7 +4,7 @@ import portrait from '../assets/portifolio-profile-Image1.jpeg'
 function Hero() {
   return (
     <section
-      className="mx-auto flex min-h-[min(640px,calc(100vh-122px))] w-full max-w-[620px] flex-col items-start px-5 pb-16 pt-14 text-left max-[600px]:min-h-[calc(100svh-122px)] max-[600px]:px-1 max-[600px]:pt-12"
+      className="mx-auto flex w-full max-w-[620px] flex-col items-start px-5 pb-10 pt-14 text-left max-[600px]:px-1 max-[600px]:pt-12"
       id="home"
       aria-labelledby="hero-title"
     >
