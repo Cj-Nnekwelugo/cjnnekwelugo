@@ -9,3 +9,28 @@
   --font-manrope: 'Manrope', sans-serif;
   --font-sans: 'DM Sans', sans-serif;
 }
+
+@keyframes project-ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-33.3333%);
+  }
+}
+
+.project-ticker-track {
+  animation: project-ticker-scroll 36s linear infinite;
+}
+
+.project-ticker:hover .project-ticker-track,
+.project-ticker:focus-within .project-ticker-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-ticker-track {
+    animation: none;
+  }
+}
