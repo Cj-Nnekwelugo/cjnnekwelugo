@@ -10,11 +10,8 @@ function Projects() {
       aria-labelledby="projects-title"
     >
       <div className="text-center">
-        <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#77756f]">
-          Selected work
-        </p>
         <h2
-          className="m-0 font-manrope text-[25px] font-semibold leading-tight tracking-[-0.05em] text-black max-[600px]:text-[23px]"
+          className="m-0 font-manrope text-[25px] font-bold leading-tight tracking-[-0.05em] text-black max-[600px]:text-[23px]"
           id="projects-title"
         >
           Here&apos;s What I&apos;ve Been Up To.
