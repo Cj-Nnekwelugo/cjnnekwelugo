@@ -1,3 +1,10 @@
+import { motion } from 'motion/react'
+import {
+  interactiveTransition,
+  tapFeedback,
+  useSectionReveal,
+} from '../motion.js'
+
 const skillGroups = [
   {
     title: 'Frontend',
@@ -25,8 +32,11 @@ const skillGroups = [
 ]
 
 function Skills() {
+  const reveal = useSectionReveal()
+
   return (
-    <section
+    <motion.section
+      {...reveal}
       className="mx-auto w-full max-w-[1040px] px-5 py-16 text-left max-[600px]:px-1 max-[600px]:py-14"
       id="skills"
       aria-labelledby="skills-title"
@@ -56,21 +66,24 @@ function Skills() {
             </p>
             <ul className="mt-5 flex flex-wrap gap-2.5">
               {skills.map(({ name, icon, color, surface }) => (
-                <li
+                <motion.li
                   className="flex h-[44px] items-center gap-2.5 rounded-[12px] border border-[#00000014] bg-white px-3.5 text-[13px] text-[#55545c] shadow-[0_1px_2px_#00000008]"
                   key={name}
+                  whileHover={{ y: -2, scale: 1.025 }}
+                  whileTap={tapFeedback}
+                  transition={interactiveTransition}
                 >
                   <span className={`flex size-8 shrink-0 items-center justify-center rounded-[8px] ${surface}`}>
                     <i aria-hidden="true" className={`${icon} ${color} text-[20px]`} />
                   </span>
                   <span>{name}</span>
-                </li>
+                </motion.li>
               ))}
             </ul>
           </article>
         ))}
       </div>
-    </section>
+    </motion.section>
   )
 }
 
