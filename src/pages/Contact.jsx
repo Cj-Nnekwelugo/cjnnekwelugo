@@ -1,4 +1,11 @@
+import { motion } from 'motion/react'
 import { useState } from 'react'
+import {
+  hoverFeedback,
+  interactiveTransition,
+  tapFeedback,
+  useSectionReveal,
+} from '../motion.js'
 
 const serviceOptions = [
   'HTML5',
@@ -12,6 +19,7 @@ const serviceOptions = [
 ]
 
 function Contact() {
+  const reveal = useSectionReveal()
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
@@ -24,7 +32,12 @@ function Contact() {
   }
 
   return (
-    <section className="w-full py-16" id="contact" aria-labelledby="contact-title">
+    <motion.section
+      {...reveal}
+      className="w-full py-16"
+      id="contact"
+      aria-labelledby="contact-title"
+    >
       <div className="overflow-hidden rounded-[22px] border border-[#00000012] bg-white">
         <div className="contact-pattern relative overflow-hidden px-5 py-10 text-center text-white max-[600px]:py-8">
           <div className="relative">
@@ -106,15 +119,18 @@ function Contact() {
             required
           />
 
-          <button
+          <motion.button
             className="contact-pattern mt-4 h-12 w-full rounded-[8px] border border-[#ffffff1a] text-[12px] font-medium text-[#ffffffb8] shadow-[0_4px_12px_#00000040] transition-[filter] hover:brightness-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#252936] hover:cursor-pointer"
             type="submit"
+            whileHover={hoverFeedback}
+            whileTap={tapFeedback}
+            transition={interactiveTransition}
           >
             Send Message
-          </button>
+          </motion.button>
         </form>
       </div>
-    </section>
+    </motion.section>
   )
 }
 
