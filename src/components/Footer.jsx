@@ -24,13 +24,13 @@ const footerLinks = [
 function Footer() {
   return (
     <footer className="border-t border-[#00000010] px-5 py-8 text-center">
-      <p className="m-0 text-[11px] leading-5 text-[#77756f]">
+      <p className="m-0 text-[11px] leading-5 text-[#000000]">
         &copy; 2026 Chijioke Nnekwelugo · All rights reserved
       </p>
       <nav className="mt-3 flex items-center justify-center gap-5" aria-label="Social links">
         {footerLinks.map(({ label, href, icon }) => (
           <a
-            className="grid size-7 place-items-center rounded-full text-[#77756f] transition-colors hover:text-[#20201e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="grid size-7 place-items-center rounded-full text-[#060606] transition-colors hover:text-[#535352]  focus-visible:outline-offset-2 focus-visible:outline-accent"
             href={href}
             key={label}
             aria-label={label}
