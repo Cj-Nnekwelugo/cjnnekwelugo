@@ -3,6 +3,8 @@
 import Navbar from './components/Navbar.jsx'
 import About from './pages/About.jsx'
 import Hero from './pages/Hero.jsx'
+import Projects from './pages/Projects.jsx'
+import ProjectsTicker from './components/ProjectsTicker.jsx'
 import Skills from './pages/Skills.jsx'
 
 function App() {
@@ -11,8 +13,10 @@ function App() {
       <Navbar />
       <main>
         <Hero />
+        <ProjectsTicker />
         <About />
         <Skills />
+        <Projects />
       </main>
     </div>
   )
