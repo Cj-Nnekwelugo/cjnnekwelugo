@@ -26,21 +26,13 @@ function Contact() {
   return (
     <section className="w-full py-16" id="contact" aria-labelledby="contact-title">
       <div className="overflow-hidden rounded-[22px] border border-[#00000012] bg-white">
-        <div className="relative overflow-hidden bg-[#171A24] px-5 py-10 text-center text-white max-[600px]:py-8">
-          <div
-            className="absolute inset-0 opacity-30"
-            style={{
-              backgroundImage:
-                'radial-gradient(ellipse at 50% 20%, rgba(255,255,255,.12) 0, transparent 42%), repeating-linear-gradient(18deg, transparent 0 16px, rgba(255,255,255,.035) 17px 18px)',
-            }}
-            aria-hidden="true"
-          />
+        <div className="contact-pattern relative overflow-hidden px-5 py-10 text-center text-white max-[600px]:py-8">
           <div className="relative">
             <h2
-              className="m-0 font-manrope text-[18px] font-semibold tracking-[-0.02em]"
+              className="m-0 font-manrope text-[18px] font-bold tracking-[-0.02em]"
               id="contact-title"
             >
-              How Can I Help?
+              How Can I Help you?
             </h2>
             <p className="mt-2 text-[11px] leading-[1.55] text-[#c7cad3]">
               Ready to start your next project? Let's work together! Let&apos;s turn your vision into something amazing.
@@ -62,7 +54,7 @@ function Contact() {
           className="mx-auto w-full max-w-[520px] px-6 py-12 max-[600px]:px-5 max-[600px]:py-9"
           onSubmit={handleSubmit}
         >
-          <h3 className="m-0 font-manrope text-[22px] font-semibold tracking-[-0.04em] text-[#20201e]">
+          <h3 className="m-0 font-manrope text-[22px] font-bold tracking-[-0.04em] text-[#20201e]">
             Get in touch
           </h3>
           <p className="mt-3 max-w-[430px] text-[12px] leading-[1.7] text-[#77756f]">
@@ -70,7 +62,7 @@ function Contact() {
             opportunities. Let&apos;s discuss what you want to build or
             explore an idea together by emailing{' '}
             <a
-              className="font-medium text-[#252936] underline decoration-[#25293640] underline-offset-2 transition-colors hover:text-[#d97757]"
+              className="font-medium text-[#252936] decoration-[#25293640] underline-offset-2 transition-colors hover:text-[#d97757]"
               href="mailto:cjnnekwelugo@gmail.com"
             >
               cjnnekwelugo@gmail.com
@@ -115,7 +107,7 @@ function Contact() {
           />
 
           <button
-            className="mt-4 h-12 w-full rounded-[8px] border border-[#00000018] bg-[#191c27] text-[12px] font-medium text-[#ffffffb8] shadow-[0_4px_12px_#171a2426] transition-colors hover:bg-[#252936] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#252936]"
+            className="contact-pattern mt-4 h-12 w-full rounded-[8px] border border-[#ffffff1a] text-[12px] font-medium text-[#ffffffb8] shadow-[0_4px_12px_#00000040] transition-[filter] hover:brightness-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#252936] hover:cursor-pointer"
             type="submit"
           >
             Send Message
