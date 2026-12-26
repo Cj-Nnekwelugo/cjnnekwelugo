@@ -1,10 +1,23 @@
+import { motion } from 'motion/react'
 import { ChevronRight } from 'lucide-react'
+import {
+  hoverFeedback,
+  interactiveTransition,
+  tapFeedback,
+} from '../motion.js'
 
 function ProjectCard({ project }) {
   const { title, description, technologies, image, link } = project
 
   return (
-    <article className="flex h-full flex-col rounded-[16px] border border-[#00000012] bg-white/70 p-4">
+    <motion.article
+      className="flex h-full flex-col rounded-[16px] border border-[#00000012] bg-white/70 p-4"
+      whileHover={{
+        y: -3,
+        boxShadow: '0 12px 28px rgba(0, 0, 0, 0.07)',
+      }}
+      transition={interactiveTransition}
+    >
       <img
         className="h-auto w-full rounded-[12px]"
         src={image}
@@ -32,19 +45,22 @@ function ProjectCard({ project }) {
           ))}
         </ul>
         <div className="mt-auto pt-4">
-          <a
+          <motion.a
             className="inline-flex min-h-10 w-fit items-center gap-2 rounded-[11px] bg-[#f2f2f2] px-4 py-2.5 text-[12px] font-medium text-black transition-colors hover:bg-[#e9e9e9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             href={link}
             target="_blank"
             rel="noreferrer"
             aria-label={`View ${title} project (opens in a new tab)`}
+            whileHover={hoverFeedback}
+            whileTap={tapFeedback}
+            transition={interactiveTransition}
           >
             View Project
             <ChevronRight size={14} aria-hidden="true" />
-          </a>
+          </motion.a>
         </div>
       </div>
-    </article>
+    </motion.article>
   )
 }
 
