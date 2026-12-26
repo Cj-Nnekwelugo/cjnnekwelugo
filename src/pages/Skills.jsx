@@ -32,7 +32,7 @@ function Skills() {
       aria-labelledby="skills-title"
     >
       <h2
-        className="m-0 font-manrope text-[28px] font-semibold leading-tight tracking-[-0.05em] text-black"
+        className="m-0 font-manrope text-[28px]  leading-tight tracking-[-0.05em] text-black font-bold"
         id="skills-title"
       >
         Skills
@@ -48,7 +48,7 @@ function Skills() {
             className="min-h-[260px] rounded-[24px] border border-[#00000012] bg-white/75 p-6 max-[600px]:min-h-0 max-[600px]:p-5"
             key={title}
           >
-            <h3 className="m-0 font-manrope text-[16px] font-semibold tracking-[-0.03em] text-black">
+            <h3 className="m-0 font-manrope text-[16px] font-bold tracking-[-0.03em] text-black">
               {title}
             </h3>
             <p className="mt-2 text-[13px] leading-[1.55] text-[#77756f]">
