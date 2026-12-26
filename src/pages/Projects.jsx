@@ -1,10 +1,20 @@
+import { motion } from 'motion/react'
 import { ArrowRight } from 'lucide-react'
 import ProjectCard from '../components/ProjectCard.jsx'
 import projects from '../data/projects.js'
+import {
+  hoverFeedback,
+  interactiveTransition,
+  tapFeedback,
+  useSectionReveal,
+} from '../motion.js'
 
 function Projects() {
+  const reveal = useSectionReveal()
+
   return (
-    <section
+    <motion.section
+      {...reveal}
       className="mx-auto w-full max-w-[620px] px-5 py-16 max-[600px]:px-1 max-[600px]:py-14"
       id="projects"
       aria-labelledby="projects-title"
@@ -25,17 +35,20 @@ function Projects() {
       </div>
 
       <div className="mt-8 flex justify-center">
-        <a
+        <motion.a
           className="inline-flex min-h-10 items-center gap-2 rounded-[11px] bg-black px-5 text-[12px] font-medium text-white transition-colors hover:bg-[#25221b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
           href="https://github.com/Cj-Nnekwelugo"
           target="_blank"
           rel="noreferrer"
+          whileHover={hoverFeedback}
+          whileTap={tapFeedback}
+          transition={interactiveTransition}
         >
           View All
           <ArrowRight size={14} aria-hidden="true" />
-        </a>
+        </motion.a>
       </div>
-    </section>
+    </motion.section>
   )
 }
 
