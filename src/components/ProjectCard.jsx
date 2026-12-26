@@ -6,7 +6,7 @@ function ProjectCard({ project }) {
   return (
     <article className="flex h-full flex-col rounded-[16px] border border-[#00000012] bg-white/70 p-4">
       <img
-        className="aspect-[1.75/1] w-full rounded-[12px] object-cover"
+        className="h-auto w-full rounded-[12px]"
         src={image}
         alt={`${title} website preview`}
         loading="lazy"
