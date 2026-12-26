@@ -15,11 +15,11 @@ function Hero() {
       />
       <div className="w-full">
         <h1
-          className="m-0 font-manrope text-[clamp(30px,4.6vw,42px)] font-semibold leading-[1.24] tracking-[-0.06em] text-black"
+          className="m-0 italic  text-[clamp(30px,4.6vw,42px)] font-semibold leading-[1.24] tracking-[-0.06em] text-black"
           id="hero-title"
         >
           Hey, I&apos;m Chijioke Nnekwelugo.
-          <span className="block">Frontend Developer</span>
+          <span className=" block text-shadow-black ">Frontend Developer</span>
         </h1>
         <p className="mt-6 max-w-[510px] text-[15px] leading-[1.65] text-[#77756f] max-[600px]:mt-5 max-[600px]:text-[14px]">
           Currently progressing in full-stack development while building
@@ -27,7 +27,7 @@ function Hero() {
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <a
-            className="inline-flex min-h-12 items-center justify-center rounded-[14px] bg-[#25221b] px-6 text-[14px] font-medium text-white transition-colors hover:bg-[#25221b]/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none max-[600px]:px-5"
+            className="inline-flex min-h-12 items-center justify-center rounded-[14px] bg-[#000000] px-6 text-[14px] font-medium text-white transition-colors hover:bg-[#25221b]/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none max-[600px]:px-5"
             href="#projects"
           >
             View My Work
