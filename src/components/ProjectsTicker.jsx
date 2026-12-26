@@ -1,10 +1,17 @@
+import { motion, useReducedMotion } from 'motion/react'
 import projects from '../data/projects.js'
 
 const tickerGroups = [0, 1, 2]
 
 function ProjectsTicker() {
+  const prefersReducedMotion = useReducedMotion()
+
   return (
-    <section
+    <motion.section
+      initial={prefersReducedMotion ? false : { opacity: 0 }}
+      whileInView={prefersReducedMotion ? undefined : { opacity: 1 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.6, ease: 'easeOut' }}
       className="project-ticker relative left-1/2 w-screen -translate-x-1/2 overflow-hidden py-6 sm:py-8 lg:py-10"
       aria-label="Project image ticker"
     >
@@ -31,7 +38,7 @@ function ProjectsTicker() {
           </div>
         ))}
       </div>
-    </section>
+    </motion.section>
   )
 }
 
