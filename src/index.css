@@ -24,6 +24,25 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.page-frame::before,
+.page-frame::after {
+  position: absolute;
+  z-index: 0;
+  inset-block: 0;
+  width: 1px;
+  background: #00000010;
+  content: "";
+  pointer-events: none;
+}
+
+.page-frame::before {
+  left: 0;
+}
+
+.page-frame::after {
+  right: 0;
+}
+
 header {
   isolation: isolate;
 }
@@ -52,6 +71,11 @@ nav[aria-label="Main navigation"] {
   z-index: 1;
   border-radius: 14px;
   box-shadow: 0 4px 18px #20201e08;
+}
+
+.project-ticker {
+  z-index: 1;
+  background: var(--color-paper);
 }
 
 article[class*="rounded-[24px]"] {
