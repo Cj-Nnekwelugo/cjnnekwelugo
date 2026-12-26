@@ -31,7 +31,7 @@ function Navbar() {
           aria-hidden="true"
         />
         <a
-          className="inline-flex min-h-12 items-center whitespace-nowrap rounded-[15px] bg-ink px-5 text-[13px]  text-white transition-[background-color,transform] ] hover:-translate-y-px hover:bg-[#383630] "
+          className="inline-flex min-h-12 items-center whitespace-nowrap rounded-[15px] bg-black px-5 text-[13px]  text-white transition-[background-color,transform] ] hover:-translate-y-px hover:bg-[#383630] "
           href="#contact"
         >
           Contact
