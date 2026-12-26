@@ -2,7 +2,7 @@ import { navigationItems } from '../data/icons.js'
 
 function Navbar() {
   return (
-    <header className="flex min-h-[122px] items-center justify-center sticky top-0 z-50 w-full  ">
+    <header className="sticky top-0 z-50 flex min-h-[122px] w-full items-center justify-center bg-transparent max-[600px]:min-h-[92px]">
       <nav
         className="flex items-center gap-[6px] rounded-[22px] border border-[#00000012] bg-[#ffffffc9] p-[7px] max-[600px]:gap-[3px] max-[600px]:p-[5px]"
         aria-label="Main navigation"
