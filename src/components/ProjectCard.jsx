@@ -15,7 +15,7 @@ function ProjectCard({ project }) {
         <h3 className="m-0 font-manrope text-[16px] font-semibold leading-snug tracking-[-0.03em] text-black">
           {title}
         </h3>
-        <p className="mt-2 line-clamp-2 text-[13px] leading-[1.55] text-[#77756f]">
+        <p className="mt-2 text-[13px] leading-[1.55] text-[#77756f]">
           {description}
         </p>
         <ul
