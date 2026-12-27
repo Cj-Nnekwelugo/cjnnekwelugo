@@ -47,7 +47,7 @@ function Navbar() {
           aria-hidden="true"
         />
         <motion.a
-          className="inline-flex min-h-12 items-center whitespace-nowrap rounded-[15px] bg-black px-5 text-[13px]  text-white transition-[background-color,transform] ] hover:-translate-y-px hover:bg-[#383630] "
+          className="inline-flex min-h-12 items-center whitespace-nowrap rounded-[15px] bg-black px-5 text-[13px] text-white shadow-[0_8px_18px_#20201e30,0_3px_7px_#20201e20] transition-[background-color,box-shadow,transform] hover:-translate-y-px hover:bg-[#383630] hover:shadow-[0_12px_24px_#20201e38,0_5px_10px_#20201e24]"
           href="#contact"
           whileHover={hoverFeedback}
           whileTap={tapFeedback}
