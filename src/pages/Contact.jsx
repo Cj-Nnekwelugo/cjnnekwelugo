@@ -22,12 +22,38 @@ function Contact() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
+  const [result, setResult] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
-    const subject = encodeURIComponent(`Portfolio enquiry from ${name || 'Website visitor'}`)
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)
-    window.location.href = `mailto:cjnnekwelugo@gmail.com?subject=${subject}&body=${body}`
+    setIsSubmitting(true)
+    setResult('Sending....')
+
+    const formData = new FormData(event.currentTarget)
+    formData.append('access_key', 'd29ba15c-85b2-4426-8f25-af70d90a7b70')
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData,
+      })
+      const data = await response.json()
+
+      if (data.success) {
+        setResult('Form Submitted Successfully')
+        setName('')
+        setEmail('')
+        setMessage('')
+        event.currentTarget.reset()
+      } else {
+        setResult(data.message || 'Error')
+      }
+    } catch {
+      setResult('Error')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -121,12 +147,22 @@ function Contact() {
           <motion.button
             className="contact-pattern mt-4 h-12 w-full rounded-[8px] border border-[#ffffff1a] text-[12px] font-medium text-[#ffffffb8] shadow-[0_12px_26px_#00000055,0_4px_10px_#00000045,inset_0_1px_0_#ffffff12] transition-[filter,box-shadow] hover:brightness-125 hover:shadow-[0_16px_32px_#00000066,0_6px_12px_#00000050,inset_0_1px_0_#ffffff18] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#252936] hover:cursor-pointer"
             type="submit"
+            disabled={isSubmitting}
             whileHover={hoverFeedback}
             whileTap={tapFeedback}
             transition={interactiveTransition}
           >
-            Send Message
+            {isSubmitting ? 'Sending...' : 'Send Message'}
           </motion.button>
+          {result && (
+            <p
+              className="mt-3 text-center text-[12px] leading-relaxed text-[#55545c]"
+              role="status"
+              aria-live="polite"
+            >
+              {result}
+            </p>
+          )}
         </form>
       </div>
     </motion.section>
