@@ -69,15 +69,6 @@ nav[aria-label="Main navigation"] {
   background-repeat: repeat;
 }
 
-article[class*="rounded-[24px]"] {
-  border-radius: 14px;
-  background: #fffefa;
-}
-
-article[class*="rounded-[16px]"] {
-  border-radius: 12px;
-}
-
 .project-ticker img {
   border-radius: 10px;
 }
