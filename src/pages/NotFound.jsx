@@ -25,7 +25,7 @@ function NotFound() {
           The page you&apos;re looking for doesn&apos;t exist or may have moved.
         </p>
         <motion.a
-          className="mt-7 inline-flex min-h-11 items-center justify-center rounded-[12px] bg-ink px-5 text-[13px] font-medium text-white transition-colors hover:bg-[#383630] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="mt-7 inline-flex min-h-11 items-center justify-center rounded-[12px] bg-ink px-5 text-[13px] font-medium text-white shadow-[0_10px_22px_#20201e30,0_4px_8px_#20201e20] transition-[background-color,box-shadow] hover:bg-[#383630] hover:shadow-[0_14px_26px_#20201e38,0_5px_10px_#20201e24] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
           href={import.meta.env.BASE_URL}
           whileHover={hoverFeedback}
           whileTap={tapFeedback}
