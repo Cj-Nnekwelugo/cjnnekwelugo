@@ -28,6 +28,7 @@ function Contact() {
 
   const handleSubmit = async (event) => {
     event.preventDefault()
+    const form = event.currentTarget
 
     const errors = {}
     const trimmedName = name.trim()
@@ -60,7 +61,7 @@ function Contact() {
     setIsSubmitting(true)
     setResult('Sending...')
 
-    const formData = new FormData(event.currentTarget)
+    const formData = new FormData(form)
     formData.set('name', trimmedName)
     formData.set('email', trimmedEmail)
     formData.set('message', trimmedMessage)
@@ -71,17 +72,17 @@ function Contact() {
         method: 'POST',
         body: formData,
       })
-      const data = await response.json()
+      const data = await response.json().catch(() => null)
 
-      if (data.success) {
+      if (response.ok && data?.success) {
         setResult('Form Submitted Successfully')
         setFieldErrors({})
         setName('')
         setEmail('')
         setMessage('')
-        event.currentTarget.reset()
+        form.reset()
       } else {
-        setResult(`Error: ${data.message || 'Unable to submit the form.'}`)
+        setResult(`Error: ${data?.message || 'Unable to submit the form.'}`)
       }
     } catch {
       setResult('Error: Unable to submit the form. Please try again.')
