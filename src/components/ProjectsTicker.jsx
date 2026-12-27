@@ -24,7 +24,7 @@ function ProjectsTicker() {
           >
             {projects.map(({ id, image, title }) => (
               <figure
-                className="m-0 w-[320px] shrink-0 sm:w-[440px] lg:w-[540px]"
+                className="m-0 w-[280px] shrink-0 sm:w-[440px] lg:w-[540px]"
                 key={`${group}-${id}`}
               >
                 <img
