@@ -36,7 +36,7 @@ function Projects() {
 
       <div className="mt-8 flex justify-center">
         <motion.a
-          className="inline-flex min-h-10 items-center gap-2 rounded-[11px] bg-black px-5 text-[12px] font-medium text-white transition-colors hover:bg-[#25221b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="inline-flex min-h-10 items-center gap-2 rounded-[11px] bg-black px-5 text-[12px] font-medium text-white shadow-[0_9px_20px_#20201e2e,0_3px_7px_#20201e20] transition-[background-color,box-shadow] hover:bg-[#25221b] hover:shadow-[0_12px_24px_#20201e38,0_5px_10px_#20201e24] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
           href="https://github.com/Cj-Nnekwelugo"
           target="_blank"
           rel="noreferrer"
