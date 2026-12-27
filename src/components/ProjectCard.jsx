@@ -46,7 +46,7 @@ function ProjectCard({ project }) {
         </ul>
         <div className="mt-auto pt-4">
           <motion.a
-            className="inline-flex min-h-10 w-fit items-center gap-2 rounded-[11px] bg-[#f2f2f2] px-4 py-2.5 text-[12px] font-medium text-black transition-colors hover:bg-[#e9e9e9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex min-h-10 w-fit items-center gap-2 rounded-[11px] bg-[#f2f2f2] px-4 py-2.5 text-[12px] font-medium text-black shadow-[0_7px_16px_#20201e16,0_2px_5px_#20201e10,inset_0_1px_0_#ffffff] transition-[background-color,box-shadow] hover:bg-[#e9e9e9] hover:shadow-[0_10px_20px_#20201e20,0_4px_8px_#20201e12,inset_0_1px_0_#ffffff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             href={link}
             target="_blank"
             rel="noreferrer"
