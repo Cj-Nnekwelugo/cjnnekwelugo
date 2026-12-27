@@ -24,13 +24,46 @@ function Contact() {
   const [message, setMessage] = useState('')
   const [result, setResult] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [fieldErrors, setFieldErrors] = useState({})
 
   const handleSubmit = async (event) => {
     event.preventDefault()
+
+    const errors = {}
+    const trimmedName = name.trim()
+    const trimmedEmail = email.trim()
+    const trimmedMessage = message.trim()
+
+    if (!trimmedName) {
+      errors.name = 'Please enter your full name.'
+    }
+    if (!trimmedEmail) {
+      errors.email = 'Please enter your email address.'
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      errors.email = 'Please enter a valid email address.'
+    }
+    if (!trimmedMessage) {
+      errors.message = 'Please enter your message.'
+    }
+
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors)
+      setResult(
+        !trimmedName && !trimmedEmail && !trimmedMessage
+          ? 'Error: Please fill in all required details.'
+          : 'Please complete the skipped details.',
+      )
+      return
+    }
+
+    setFieldErrors({})
     setIsSubmitting(true)
-    setResult('Sending....')
+    setResult('Sending...')
 
     const formData = new FormData(event.currentTarget)
+    formData.set('name', trimmedName)
+    formData.set('email', trimmedEmail)
+    formData.set('message', trimmedMessage)
     formData.append('access_key', 'd29ba15c-85b2-4426-8f25-af70d90a7b70')
 
     try {
@@ -42,15 +75,16 @@ function Contact() {
 
       if (data.success) {
         setResult('Form Submitted Successfully')
+        setFieldErrors({})
         setName('')
         setEmail('')
         setMessage('')
         event.currentTarget.reset()
       } else {
-        setResult(data.message || 'Error')
+        setResult(`Error: ${data.message || 'Unable to submit the form.'}`)
       }
     } catch {
-      setResult('Error')
+      setResult('Error: Unable to submit the form. Please try again.')
     } finally {
       setIsSubmitting(false)
     }
@@ -91,6 +125,7 @@ function Contact() {
         <form
           className="mx-auto w-full max-w-[520px] px-6 py-12 max-[600px]:px-5 max-[600px]:py-9"
           onSubmit={handleSubmit}
+          noValidate
         >
           <h3 className="m-0 font-manrope text-[22px] font-bold tracking-[-0.04em] text-[#20201e]">
             Get in touch
@@ -109,40 +144,77 @@ function Contact() {
           </p>
 
           <div className="mt-6 grid grid-cols-2 gap-3 max-[600px]:grid-cols-1">
-            <label className="sr-only" htmlFor="contact-name">Full Name</label>
-            <input
-              className="h-11 w-full rounded-[8px] border border-[#00000012] bg-white px-3.5 text-[12px] text-[#20201e] outline-none placeholder:text-[#a1a1a1] focus:border-[#25262c] focus:ring-2 focus:ring-[#25262c14]"
-              id="contact-name"
-              name="name"
-              type="text"
-              placeholder="Full Name"
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-              required
-            />
-            <label className="sr-only" htmlFor="contact-email">Email Address</label>
-            <input
-              className="h-11 w-full rounded-[8px] border border-[#00000012] bg-white px-3.5 text-[12px] text-[#20201e] outline-none placeholder:text-[#a1a1a1] focus:border-[#25262c] focus:ring-2 focus:ring-[#25262c14]"
-              id="contact-email"
-              name="email"
-              type="email"
-              placeholder="Email Address"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              required
-            />
+            <div>
+              <label className="sr-only" htmlFor="contact-name">Full Name</label>
+              <input
+                className={`h-11 w-full rounded-[8px] border bg-white px-3.5 text-[12px] text-[#20201e] outline-none placeholder:text-[#a1a1a1] focus:border-[#25262c] focus:ring-2 focus:ring-[#25262c14] ${fieldErrors.name ? 'border-[#c44d4d]' : 'border-[#00000012]'}`}
+                id="contact-name"
+                name="name"
+                type="text"
+                placeholder="Full Name"
+                value={name}
+                onChange={(event) => {
+                  setName(event.target.value)
+                  setFieldErrors((errors) => ({ ...errors, name: undefined }))
+                  setResult('')
+                }}
+                aria-invalid={Boolean(fieldErrors.name)}
+                aria-describedby={fieldErrors.name ? 'contact-name-error' : undefined}
+                required
+              />
+              {fieldErrors.name && (
+                <p className="mt-1.5 text-[11px] text-[#c44d4d]" id="contact-name-error">
+                  {fieldErrors.name}
+                </p>
+              )}
+            </div>
+            <div>
+              <label className="sr-only" htmlFor="contact-email">Email Address</label>
+              <input
+                className={`h-11 w-full rounded-[8px] border bg-white px-3.5 text-[12px] text-[#20201e] outline-none placeholder:text-[#a1a1a1] focus:border-[#25262c] focus:ring-2 focus:ring-[#25262c14] ${fieldErrors.email ? 'border-[#c44d4d]' : 'border-[#00000012]'}`}
+                id="contact-email"
+                name="email"
+                type="email"
+                placeholder="Email Address"
+                value={email}
+                onChange={(event) => {
+                  setEmail(event.target.value)
+                  setFieldErrors((errors) => ({ ...errors, email: undefined }))
+                  setResult('')
+                }}
+                aria-invalid={Boolean(fieldErrors.email)}
+                aria-describedby={fieldErrors.email ? 'contact-email-error' : undefined}
+                required
+              />
+              {fieldErrors.email && (
+                <p className="mt-1.5 text-[11px] text-[#c44d4d]" id="contact-email-error">
+                  {fieldErrors.email}
+                </p>
+              )}
+            </div>
           </div>
 
           <label className="sr-only" htmlFor="contact-message">Message</label>
           <textarea
-            className="mt-3 h-32 w-full resize-none rounded-[8px] border border-[#00000012] bg-white px-3.5 py-3 text-[12px] text-[#20201e] outline-none placeholder:text-[#a1a1a1] focus:border-[#25262c] focus:ring-2 focus:ring-[#25262c14]"
+            className={`mt-3 h-32 w-full resize-none rounded-[8px] border bg-white px-3.5 py-3 text-[12px] text-[#20201e] outline-none placeholder:text-[#a1a1a1] focus:border-[#25262c] focus:ring-2 focus:ring-[#25262c14] ${fieldErrors.message ? 'border-[#c44d4d]' : 'border-[#00000012]'}`}
             id="contact-message"
             name="message"
             placeholder="Write your Message"
             value={message}
-            onChange={(event) => setMessage(event.target.value)}
+            onChange={(event) => {
+              setMessage(event.target.value)
+              setFieldErrors((errors) => ({ ...errors, message: undefined }))
+              setResult('')
+            }}
+            aria-invalid={Boolean(fieldErrors.message)}
+            aria-describedby={fieldErrors.message ? 'contact-message-error' : undefined}
             required
           />
+          {fieldErrors.message && (
+            <p className="mt-1.5 text-[11px] text-[#c44d4d]" id="contact-message-error">
+              {fieldErrors.message}
+            </p>
+          )}
 
           <motion.button
             className="contact-pattern mt-4 h-12 w-full rounded-[8px] border border-[#ffffff1a] text-[12px] font-medium text-[#ffffffb8] shadow-[0_12px_26px_#00000055,0_4px_10px_#00000045,inset_0_1px_0_#ffffff12] transition-[filter,box-shadow] hover:brightness-125 hover:shadow-[0_16px_32px_#00000066,0_6px_12px_#00000050,inset_0_1px_0_#ffffff18] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#252936] hover:cursor-pointer"
@@ -156,7 +228,13 @@ function Contact() {
           </motion.button>
           {result && (
             <p
-              className="mt-3 text-center text-[12px] leading-relaxed text-[#55545c]"
+              className={`mt-3 text-center text-[12px] leading-relaxed ${
+                result === 'Form Submitted Successfully'
+                  ? 'text-[#2f7d4a]'
+                  : result.startsWith('Error')
+                    ? 'text-[#c44d4d]'
+                    : 'text-[#55545c]'
+              }`}
               role="status"
               aria-live="polite"
             >
