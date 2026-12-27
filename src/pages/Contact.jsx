@@ -14,8 +14,7 @@ const serviceOptions = [
   'ReactJS',
   'Vite',
   'Tailwind CSS',
-  `Responsive design`
-  
+  'Responsive design',
 ]
 
 function Contact() {
@@ -120,7 +119,7 @@ function Contact() {
           />
 
           <motion.button
-            className="contact-pattern mt-4 h-12 w-full rounded-[8px] border border-[#ffffff1a] text-[12px] font-medium text-[#ffffffb8] shadow-[0_4px_12px_#00000040] transition-[filter] hover:brightness-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#252936] hover:cursor-pointer"
+            className="contact-pattern mt-4 h-12 w-full rounded-[8px] border border-[#ffffff1a] text-[12px] font-medium text-[#ffffffb8] shadow-[0_12px_26px_#00000055,0_4px_10px_#00000045,inset_0_1px_0_#ffffff12] transition-[filter,box-shadow] hover:brightness-125 hover:shadow-[0_16px_32px_#00000066,0_6px_12px_#00000050,inset_0_1px_0_#ffffff18] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#252936] hover:cursor-pointer"
             type="submit"
             whileHover={hoverFeedback}
             whileTap={tapFeedback}
