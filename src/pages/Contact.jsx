@@ -75,7 +75,7 @@ function Contact() {
       const data = await response.json().catch(() => null)
 
       if (response.ok && data?.success) {
-        setResult('Form Submitted Successfully')
+        setResult('Message Submitted Successfully')
         setFieldErrors({})
         setName('')
         setEmail('')
@@ -230,7 +230,7 @@ function Contact() {
           {result && (
             <p
               className={`mt-3 text-center text-[12px] leading-relaxed ${
-                result === 'Form Submitted Successfully'
+                result === 'Message Submitted Successfully'
                   ? 'text-[#2f7d4a]'
                   : result.startsWith('Error')
                     ? 'text-[#c44d4d]'
