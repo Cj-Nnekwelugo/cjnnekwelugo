@@ -29,7 +29,9 @@ function Hero() {
           id="hero-title"
         >
           Hey, I&apos;m Chijioke Nnekwelugo.
-          <span className=" block text-shadow-black ">Frontend Developer</span>
+          <span className="mt-1 block font-manrope text-[clamp(34px,5.2vw,48px)] font-extrabold leading-[1.05] tracking-[-0.055em] text-transparent bg-[linear-gradient(90deg,#20201e_0%,#20201e_58%,#d97757_100%)] bg-clip-text">
+            Frontend Developer
+          </span>
         </h1>
         <p className="mt-6 max-w-[510px] text-[15px] leading-[1.65] text-[#77756f] max-[600px]:mt-5 max-[600px]:text-[14px]">
           Currently progressing in full-stack development while building
@@ -47,8 +49,8 @@ function Hero() {
           </motion.a>
           <motion.a
             className="inline-flex min-h-12 items-center justify-center rounded-[14px] border border-[#00000012] bg-transparent px-6 text-[14px] font-medium text-[#000000] transition-colors hover:bg-[#25221b08] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none max-[600px]:px-5"
-            href="/Chijioke_Emmanuel_Nnekwelugo_CV.pdf"
-            download="Chijioke_Emmanuel_Nnekwelugo_CV.pdf"
+            href="/Chijioke_Nnekwelugo_CV.pdf"
+            download="Chijioke_Nnekwelugo_CV.pdf"
             whileHover={hoverFeedback}
             whileTap={tapFeedback}
             transition={interactiveTransition}
