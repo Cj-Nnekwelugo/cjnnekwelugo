@@ -28,7 +28,7 @@ function ProjectsTicker() {
                 key={`${group}-${id}`}
               >
                 <img
-                  className="aspect-[1.55/1] w-full rounded-[16px] object-cover"
+                  className="aspect-[1.55/1] w-full rounded-[16px] object-contain"
                   src={image}
                   alt={`Preview of ${title}`}
                   loading="lazy"
