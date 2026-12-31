@@ -195,7 +195,7 @@ function Contact() {
             </div>
           </div>
 
-          <label className="sr-only" htmlFor="contact-message">Message</label>
+          <label className=" font-bold sr-only" htmlFor="contact-message">Message</label>
           <textarea
             className={`mt-3 h-32 w-full resize-none rounded-[8px] border bg-white px-3.5 py-3 text-[12px] text-[#20201e] outline-none placeholder:text-[#a1a1a1] focus:border-[#25262c] focus:ring-2 focus:ring-[#25262c14] ${fieldErrors.message ? 'border-[#c44d4d]' : 'border-[#00000012]'}`}
             id="contact-message"
@@ -248,4 +248,4 @@ function Contact() {
   )
 }
 
-export default Contact
+export default Contact;
