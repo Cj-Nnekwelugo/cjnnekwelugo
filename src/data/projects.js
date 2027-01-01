@@ -1,6 +1,6 @@
 import project1BukadoImage from '../assets/project1-bukado-image.PNG'
 import project2SakflowImage from '../assets/project2-sakflow-image.PNG'
-import project3SicherPassImage from '../assets/project3-SicherPass-image.PNG'
+import project3SicherPassImage from '../assets/project3-sicherpass-image.PNG'
 import project4StillframeImage from '../assets/project4-stillframe-image.PNG'
 
 
