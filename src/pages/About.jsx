@@ -23,16 +23,9 @@ function About() {
           About
         </h2>
         <p className="mt-4 text-[14px] leading-[1.55] text-[#77756f] max-[600px]:text-[13px]">
-         I’m a frontend developer focused on building clear, engaging, and user-friendly web experiences. I enjoy turning ideas into polished interfaces that are responsive, accessible, and easy to use.
+         I’m a frontend developer focused on creating clear, engaging, and user-friendly web experiences. I enjoy turning ideas into polished interfaces that are responsive, accessible, and easy to use. I’m currently growing my full-stack skills through practical projects and exploring how artificial intelligence can support useful, well-designed applications.
 
-         I’m currently expanding my skills in full-stack development so I can work across the entire process—from designing and building the interface to creating the server-side features and connecting everything together. I’m curious, always learning, and motivated to grow into a developer who can bring complete web products to life.
-        </p>
-        <p className="mt-4 text-[14px] leading-[1.55] text-[#77756f] max-[600px]:text-[13px]">
-          I enjoy creating responsive and user-friendly web applications.
-        </p>
-        <p className="mt-4 text-[14px] leading-[1.55] text-[#77756f] max-[600px]:text-[13px]">
-          Currently progressing in full-stack development while building
-          practical projects and exploring artificial intelligence.
+         Outside of web development, I have a little experience with SMAW and TIG welding. I’m curious, hands-on, and always learning—whether I’m building for the web or developing new practical skills.
         </p>
       </div>
 
