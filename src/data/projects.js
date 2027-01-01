@@ -1,6 +1,6 @@
 import project1BukadoImage from '../assets/project1-bukado-image.PNG'
 import project2SakflowImage from '../assets/project2-sakflow-image.PNG'
-import project3SecurepassImage from '../assets/project3-securepass-image.PNG'
+import project3SicherPassImage from '../assets/project3-SicherPass-image.PNG'
 import project4StillframeImage from '../assets/project4-stillframe-image.PNG'
 
 
@@ -23,11 +23,11 @@ const projects = [
     },
     {
          id: 3,
-        title: "SecurePass",
+        title: "SicherPass",
         description: "A responsive password generator built with React, Vite, and Tailwind CSS. Passwords are generated in the browser with the Web Crypto API; the app does not send passwords to a server.",
         technologies: ["React", "Vite", "Tailwind CSS", "Web Crypto API"],
-        image: project3SecurepassImage,
-        link: "https://secure-pass-delta.vercel.app/"
+        image: project3SicherPassImage,
+        link: "https://sicher-pass.vercel.app/"
     },
     {
         id: 4,
